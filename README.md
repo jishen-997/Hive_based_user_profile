@@ -323,3 +323,4 @@ fc-list :lang=zh
 
 本课程设计完成了从原始电商行为数据到用户画像结果的完整离线分析流程。系统通过 Hive 数据仓库分层思想，将原始数据逐步加工为明细数据、汇总指标和画像标签，并使用 Python 对分析结果进行可视化展示。项目能够体现大数据课程中的 HDFS 存储、Hive 建模、HiveQL 查询、离线批处理分析和结果展示等核心内容。
 # Hive_based_user_profile
+# Hive_based_user_profile
