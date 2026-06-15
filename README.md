@@ -2,6 +2,8 @@
 
 本项目是《大数据编程》课程设计，主题为“基于 Hive 数据仓库的用户画像系统的设计与实现”。项目以 Retailrocket 电商用户行为数据集为实验数据，使用 HDFS 存储原始 CSV 文件，使用 Hive 完成 ODS、DWD、DWS、ADS 分层建模，并通过 Python 生成用户画像与行为分析图表。
 
+本仓库保存课程设计代码、HiveQL 脚本、Shell 脚本、Python 可视化脚本、运行说明、实验截图和可视化图表，不保存原始数据集、Hive 导出 CSV 和 Word 报告。
+
 ## 1. 项目目标
 
 本课程设计围绕电商用户行为数据完成离线用户画像分析，主要目标如下：
@@ -11,7 +13,7 @@
 - 对用户行为数据进行清洗、标准化和聚合统计。
 - 构建用户活跃度、购买力、转化能力、用户价值、偏好类目等画像标签。
 - 导出分析结果为 CSV，并使用 Python 生成可视化图表。
-- 形成课程设计报告、核心代码、实验截图和结果图表等交付物。
+- 形成可复现实验流程，为课程设计报告、实验截图和结果分析提供支撑。
 
 ## 2. 技术栈
 
@@ -29,23 +31,8 @@
 ```text
 .
 ├── README.md
-├── 基于Hive数据仓库的用户画像系统设计规划.md
-├── 20233001585_吴极_基于Hive数据仓库的用户画像系统的设计与实现.docx
-├── 大数据编程课程设计要求和选题汇总 docx.docx
-├── 论文排版打印格式.doc
-├── 封面.docx
+├── .gitignore
 ├── content
-│   ├── data
-│   │   ├── raw
-│   │   │   ├── events.csv
-│   │   │   ├── item_properties_part1.csv
-│   │   │   ├── item_properties_part2.csv
-│   │   │   └── category_tree.csv
-│   │   ├── user_profile.csv
-│   │   ├── user_behavior_summary.csv
-│   │   ├── daily_behavior_summary.csv
-│   │   ├── item_hot_summary.csv
-│   │   └── hourly_behavior.csv
 │   ├── scripts
 │   │   ├── upload_to_hdfs.sh
 │   │   ├── 01_create_ods_tables.hql
@@ -69,7 +56,6 @@
 │   │   └── 9_用户偏好类目Top10.png
 │   └── 截图
 │       └── 实验过程截图
-└── output_charts
 ```
 
 ## 4. 数据集说明
@@ -83,13 +69,13 @@
 | `item_properties_part2.csv` | 商品属性表第二部分 | `timestamp`、`itemid`、`property`、`value`                   |
 | `category_tree.csv`         | 商品类目树表       | `categoryid`、`parentid`                                     |
 
-原始数据建议放在：
+原始数据不提交到 GitHub。下载数据集后，建议在本地放到：
 
 ```text
 content/data/raw/
 ```
 
-如果直接使用 `content/scripts/upload_to_hdfs.sh`，需要确认脚本中的 `LOCAL_DATA_DIR` 指向原始数据目录。当前项目的原始数据在 `content/data/raw` 下，运行前可将脚本中的路径调整为：
+如果直接使用 `content/scripts/upload_to_hdfs.sh`，需要确认脚本中的 `LOCAL_DATA_DIR` 指向原始数据目录。默认约定为：
 
 ```bash
 LOCAL_DATA_DIR="../data/raw"
@@ -251,7 +237,7 @@ content/output_charts/
 
 ## 10. 可视化图表
 
-当前项目已生成 9 张图表，位于 `content/output_charts`：
+执行可视化脚本后会生成 9 张图表，默认位于 `content/output_charts`。本仓库保留了一份已生成图表，便于查看课程设计结果：
 
 | 图表                      | 内容                     |
 | ------------------------- | ------------------------ |
@@ -307,20 +293,22 @@ fc-list :lang=zh
 
 如果没有可用字体，可以安装文泉驿字体，并在 `visualization.py` 中调整 `my_font` 的字体文件路径。
 
-## 12. 课程设计交付物
+## 12. 仓库内容说明
 
-本项目包含以下课程设计交付内容：
+本仓库包含：
 
-- 课程设计报告：`20233001585_吴极_基于Hive数据仓库的用户画像系统的设计与实现.docx`
-- 项目设计规划：`基于Hive数据仓库的用户画像系统设计规划.md`
 - Hive 分层建模与分析脚本：`content/scripts/*.hql`
 - 数据上传、导出和可视化脚本：`content/scripts/*.sh`、`content/scripts/visualization.py`
-- 原始数据与导出结果：`content/data`
+- 脚本运行说明：`README.md`、`content/scripts/README.md`
 - 可视化图表：`content/output_charts`
 - 实验过程截图：`content/截图`
+
+本仓库不包含：
+
+- Retailrocket 原始数据集。
+- Hive 导出的 CSV 结果。
+- 课程设计 Word 报告和其他 Office 文档。
 
 ## 13. 项目总结
 
 本课程设计完成了从原始电商行为数据到用户画像结果的完整离线分析流程。系统通过 Hive 数据仓库分层思想，将原始数据逐步加工为明细数据、汇总指标和画像标签，并使用 Python 对分析结果进行可视化展示。项目能够体现大数据课程中的 HDFS 存储、Hive 建模、HiveQL 查询、离线批处理分析和结果展示等核心内容。
-# Hive_based_user_profile
-# Hive_based_user_profile
